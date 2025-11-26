@@ -1,0 +1,19 @@
+{
+  "name": "helper-services",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/app.ts",
+    "start": "bun src/app.ts",
+    "build": "bun build src/app.ts --outdir ./dist --target bun"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "openai": "^4.0.0",
+    "sharp": "^0.34.5",
+    "tesseract.js": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

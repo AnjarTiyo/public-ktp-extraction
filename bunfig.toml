@@ -1,0 +1,7 @@
+[install]
+# Configure package installation
+peer = true
+
+[run]
+# Configure bun run
+smol = true
