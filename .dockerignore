@@ -1,0 +1,13 @@
+node_modules
+.env
+.env.local
+.git
+.gitignore
+README.md
+CHANGES.md
+FINE_TUNING_SUMMARY.md
+TESSERACT_FINE_TUNING_GUIDE.md
+TEST.md
+.DS_Store
+*.log
+dist
