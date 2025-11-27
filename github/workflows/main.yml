@@ -1,0 +1,83 @@
+name: Automate Deployment via Docker
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  Deployment:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: ${{ secrets.REGISTRY_HOST }}/baraka-ocr
+      
+    steps:
+      # 0. Preparation
+      - name: Checkout Repository
+        # Action to check out your repository code
+        uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        # Action to enable building multi-platform images (best practice)
+        uses: docker/setup-buildx-action@v3
+        
+      - name: Log in to Docker Registry
+        # Action to log into the Docker registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ secrets.REGISTRY_HOST }}
+          username: ${{ secrets.REGISTRY_USER }}
+          password: ${{ secrets.REGISTRY_PASS }}
+
+      # - name: Set dynamic image tag
+      #   id: image_tag
+      #   # Use the first 8 characters of the commit SHA as a unique tag
+      #   run: echo "TAG=$(echo ${{ github.sha }} | cut -c1-8)" >> $GITHUB_OUTPUT
+
+      # 1. Build & push docker image
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          # Push with two tags: the unique SHA tag and the 'latest' tag
+          # ${{ env.IMAGE_NAME }}:${{ steps.image_tag.outputs.TAG }} << use this for dynamic tag under tags: |
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+          # Enable caching to speed up subsequent builds
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          
+      # 2. Deploy the image to Docker Server via SSH
+      - name: Deploy to Remote Server via SSH
+        # Use the popular appleboy/ssh-action to execute remote commands
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          # Host, Username, and Private Key must be stored securely as GitHub Secrets
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          # The commands to execute on the remote Docker server
+          script: |
+            # Set the image name and unique tag for the remote script
+            IMAGE_TO_DEPLOY=${{ env.IMAGE_NAME }}:latest
+            CONTAINER_NAME=baraka-ocr
+
+            echo "Starting deployment of $CONTAINER_NAME..."
+            
+            # Pull the newly pushed image from the registry
+            sudo docker pull $IMAGE_TO_DEPLOY
+            
+            # Stop and remove the old container instance (use || true to prevent script failure if container doesn't exist)
+            sudo docker stop $CONTAINER_NAME || true
+            sudo docker rm $CONTAINER_NAME || true
+
+            # Run the new container
+            sudo docker run -d \
+              --name $CONTAINER_NAME \
+              -p 3001:3001 \
+              --env-file baraka-envs/baraka-ocr.env \
+              $IMAGE_TO_DEPLOY
+            
+            echo "Deployment completed. New container running."
