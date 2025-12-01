@@ -34,6 +34,7 @@ Example output format:
 {
   "nik": "1234567890123456",
   "fullName": "NAMA LENGKAP",
+  "birthDate": "01-01-1990",
   "job": "KARYAWAN SWASTA",
   "address": "JL. CONTOH NO. 123 RT 001/RW 002",
   "kelurahan": "KELURAHAN MENTENG",
@@ -75,7 +76,8 @@ export async function parseKtpData(ocrText: string): Promise<KtpResponse> {
     // Validate the response has all required fields
     const requiredFields: (keyof KtpData)[] = [
       'nik', 
-      'fullName', 
+      'fullName',
+      'birthDate',
       'job', 
       'address', 
       'kelurahan',

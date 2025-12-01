@@ -1,6 +1,7 @@
 export interface KtpData {
   nik: string;
   fullName: string;
+  birthDate: string;
   job: string;
   address: string;
   kelurahan: string;
