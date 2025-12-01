@@ -14,12 +14,13 @@ Extract the following fields in clean JSON:
 
 1. nik: 16-digit National Identity Number (Nomor Induk Kependudukan)
 2. fullName: Complete name of the ID card holder as shown on the KTP
-3. job: Occupation of the card holder. Standardize to common Indonesian job names (e.g., "KARYAWAN SWASTA", "WIRASWASTA", "PNS", "PELAJAR/MAHASISWA", "PEGAWAI SWASTA", etc.)
-4. province: Name of the Province in Indonesia. Ensure the province matches correctly with the kabupaten data
-5. kabupaten: Name of the Kabupaten/Kota in Indonesia. Verify and correct to match real Kabupaten/Kota names, referring to official administrative divisions based on province data
-6. kecamatan: Name of the Kecamatan in Indonesia. Verify and correct to match real Kecamatan names, referring to kabupaten data. If you feel kecamatan name is not present, look for the closest matching valid kecamatan name based on the kabupaten data
-7. kelurahan: Name of the Kelurahan in Indonesia (often mentioned as 'Kel/Desa'). Verify and correct to match real Kelurahan names, refer to kecamatan data and select only valid ones. If you feel kelurahan name is not present, look for the closest matching valid kelurahan name based on the kecamatan data
-8. address: Street address including RT/RW but WITHOUT kelurahan, kecamatan, or city information
+3. birthDate: Date of birth in DD-MM-YYYY format (often labeled as "Tempat/Tgl Lahir" or "Lahir"). Extract only the date portion, not the place of birth. Convert to DD-MM-YYYY format if needed.
+4. job: Occupation of the card holder. Standardize to common Indonesian job names (e.g., "KARYAWAN SWASTA", "WIRASWASTA", "PNS", "PELAJAR/MAHASISWA", "PEGAWAI SWASTA", etc.)
+5. province: Name of the Province in Indonesia. Ensure the province matches correctly with the kabupaten data
+6. kabupaten: Name of the Kabupaten/Kota in Indonesia. Verify and correct to match real Kabupaten/Kota names, referring to official administrative divisions based on province data
+7. kecamatan: Name of the Kecamatan in Indonesia. Verify and correct to match real Kecamatan names, referring to kabupaten data. If you feel kecamatan name is not present, look for the closest matching valid kecamatan name based on the kabupaten data
+8. kelurahan: Name of the Kelurahan in Indonesia (often mentioned as 'Kel/Desa'). Verify and correct to match real Kelurahan names, refer to kecamatan data and select only valid ones. If you feel kelurahan name is not present, look for the closest matching valid kelurahan name based on the kecamatan data
+9. address: Street address including RT/RW but WITHOUT kelurahan, kecamatan, or city information
 
 
 Important rules:
