@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import type { ApiResponse, KtpResponse } from "../types.js";
 import { extractTextFromImage } from "../utils/ocr.js";
-import { parseKtpData } from "../utils/llm.js";
+import { parseKtpData } from "../utils/llm-groq.js";
 
 const ktp = new Hono();
 
