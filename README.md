@@ -36,6 +36,7 @@ Backend service built with Hono + TypeScript + Bun for extracting structured dat
    ```
    DEEPSEEK_API_KEY=your_api_key_here
    PORT=3000
+   GROQ_API_KEY=your_api_key_here //if use GROQ inference
    ```
 
 ## Usage
